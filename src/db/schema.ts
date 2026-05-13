@@ -12,6 +12,8 @@ import {
 
 export const staffRoles = pgEnum('role', ['manager', 'waiter', 'chef']);
 
+export type StaffRole = (typeof staffRoles.enumValues)[number];
+
 // ── Staff ──────────────────────────────────────────
 export const staff = pgTable('staff', {
   id: uuid('id').primaryKey().defaultRandom(),
