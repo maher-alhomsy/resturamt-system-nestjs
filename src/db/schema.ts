@@ -54,12 +54,20 @@ export const menuItems = pgTable('menu_items', {
   createdAt: timestamp('created_at').defaultNow(),
 });
 
+export const tableStatus = pgEnum('status', [
+  'available',
+  'occupied',
+  'reserved',
+]);
+
+export type TableStatus = (typeof tableStatus.enumValues)[number];
+
 // ── Tables ─────────────────────────────────────────
 export const tables = pgTable('tables', {
   id: uuid('id').primaryKey().defaultRandom(),
   number: integer('number').notNull().unique(),
   capacity: integer('capacity').notNull(),
-  status: varchar('status', { length: 50 }).default('available'),
+  status: tableStatus('status').default('available'),
 });
 
 // ── Reservations ───────────────────────────────────
