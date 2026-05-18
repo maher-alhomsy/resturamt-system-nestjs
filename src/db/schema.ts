@@ -85,13 +85,23 @@ export const reservations = pgTable('reservations', {
   createdAt: timestamp('created_at').defaultNow(),
 });
 
+export const statusEnum = pgEnum('order_status', [
+  'pending',
+  'preparing',
+  'served',
+  'paid',
+  'cancelled',
+]);
+
+export type OrderStatus = (typeof statusEnum.enumValues)[number];
+
 // ── Orders ─────────────────────────────────────────
 export const orders = pgTable('orders', {
   id: uuid('id').primaryKey().defaultRandom(),
   customerId: uuid('customer_id').references(() => customers.id),
   tableId: uuid('table_id').references(() => tables.id),
   staffId: uuid('staff_id').references(() => staff.id),
-  status: varchar('status', { length: 50 }).default('pending'),
+  status: statusEnum('status').default('pending'),
   total: numeric('total', { precision: 10, scale: 2 }).default('0'),
   createdAt: timestamp('created_at').defaultNow(),
 });

@@ -7,6 +7,7 @@ import { AppController } from './app.controller';
 import { DrizzleModule } from './db/drizzle.module';
 import { MenuModule } from './menu/menu.module';
 import { TablesModule } from './tables/tables.module';
+import { OrdersModule } from './orders/orders.module';
 
 @Module({
   imports: [
@@ -15,6 +16,7 @@ import { TablesModule } from './tables/tables.module';
     AuthModule,
     MenuModule,
     TablesModule,
+    OrdersModule,
   ],
   controllers: [AppController],
   providers: [AppService],
