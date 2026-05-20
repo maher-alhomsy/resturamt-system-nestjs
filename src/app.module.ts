@@ -9,6 +9,7 @@ import { MenuModule } from './menu/menu.module';
 import { TablesModule } from './tables/tables.module';
 import { OrdersModule } from './orders/orders.module';
 import { ReservationsModule } from './reservations/reservations.module';
+import { ReportsModule } from './reports/reports.module';
 
 @Module({
   imports: [
@@ -19,6 +20,7 @@ import { ReservationsModule } from './reservations/reservations.module';
     TablesModule,
     OrdersModule,
     ReservationsModule,
+    ReportsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
