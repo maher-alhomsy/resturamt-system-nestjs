@@ -40,4 +40,34 @@ export class ReportsController {
   getTableUtilization() {
     return this.reportsService.getTableUtilization();
   }
+
+  @Get('revenue/monthly-comparison')
+  getMonthlyRevenueComparison() {
+    return this.reportsService.getMonthlyRevenueComparison();
+  }
+
+  @Get('orders/peak-hours')
+  getPeakHours() {
+    return this.reportsService.getPeakHours();
+  }
+
+  @Get('customers/inactive')
+  getInactiveCustomers() {
+    return this.reportsService.getInactiveCustomers();
+  }
+
+  @Get('items/never-ordered')
+  getNeverOrderedItems() {
+    return this.reportsService.getNeverOrderedItems();
+  }
+
+  @Get('tables/revenue-per-seat')
+  getRevenuePerSeat() {
+    return this.reportsService.getRevenuePerSeat();
+  }
+
+  @Get('staff/best-monthly')
+  getBestMonthlyStaff() {
+    return this.reportsService.getBestMonthlyStaff();
+  }
 }
